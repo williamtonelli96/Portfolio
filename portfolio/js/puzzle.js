@@ -1,7 +1,7 @@
 (() => {
   // Bitmask per tile: Up=1, Right=2, Down=4, Left=8. This is the solved layout (5x5, row by row).
   const N = 5;
-  const SOL = [6,12,4,6,8,  5,7,9,5,4,  5,7,14,11,9,  1,5,7,14,12,  2,9,1,1,1];
+  const SOL = [6,12,4,6,8,  7,7,9,5,4,  5,7,14,11,11,  1,5,7,14,12,  2,9,1,1,1];
   const SRC = 12; // centre tile = source
   const TERMS = SOL.map((m, i) => i).filter(i => i !== SRC && (SOL[i] & (SOL[i] - 1)) === 0); // 8 squares
   const VEC = [[1, 0, -1], [2, 1, 0], [4, 0, 1], [8, -1, 0]];  // bit, dx, dy
@@ -119,7 +119,19 @@
     cv.width = cv.height = Math.round(size * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     draw();
+    syncGrid();
   }).observe(cv);
+
+  // Allinea la griglia di sfondo all'angolo in alto a sinistra del puzzle (coordinate di documento).
+  function syncGrid() {
+    const r = cv.getBoundingClientRect(), st = document.documentElement.style;
+    st.setProperty('--gx', (r.left + window.scrollX) + 'px');
+    st.setProperty('--gy', (r.top + window.scrollY) + 'px');
+  }
+  new ResizeObserver(syncGrid).observe(document.body);
+  window.addEventListener('resize', syncGrid);
+  window.addEventListener('load', syncGrid);
+  if (document.fonts) document.fonts.ready.then(syncGrid);
 
   shuffle();
 })();
