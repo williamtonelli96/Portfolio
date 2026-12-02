@@ -10,9 +10,7 @@
 body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--mono);
   background-color:var(--paper);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  /* la cella della griglia è identica alla tessera del puzzle (--p / 5) e parte dall'angolo del puzzle (--gx, --gy impostati da js/puzzle.js) */
-  background-size:calc(var(--p) / 5) calc(var(--p) / 5);
-  background-position:var(--gx,calc((100% - var(--p)) / 2)) var(--gy,0)}
+  background-size:64px 64px}
 a{color:inherit}
 a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(--on);outline-offset:4px}
 
