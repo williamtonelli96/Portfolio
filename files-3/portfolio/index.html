@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>William Tonelli – Systemic Designer</title>
+<meta name="description" content="Systemic designer. I find solutions by connections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="./">William Tonelli</a>
+  <nav aria-label="Contacts">
+    <a href="#">Linkedin</a>
+    <a href="mailto:">Email</a>
+    <a href="#">Resume</a>
+  </nav>
+</header>
+
+<main class="hero" id="hero">
+  <h1 class="title">
+    <span class="w l1">I find</span>
+    <span class="w l2">solutions</span>
+    <span class="w r1">by</span>
+    <span class="w r2">connections.</span>
+  </h1>
+  <div class="meta">
+    <p id="count" role="status" aria-live="polite">0/8 element connected</p>
+    <p id="levels">Resiliency: Low<br>Autopoiesis: Low</p>
+  </div>
+  <canvas id="puzzle" tabindex="0" role="application"
+    aria-label="Pipe puzzle. Move with the arrow keys, rotate a tile with Enter or Space. Connect all 8 squares to the centre."></canvas>
+  <button id="shuffle" type="button">shuffle</button>
+</main>
+
+<nav class="dock" aria-label="Sections">
+  <a href="work/nordic-bridge.html" class="item">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18a6 6 0 0 1 6-6h13l6 7h21a6 6 0 0 1 6 6v25a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="#8fd0ff"/><path d="M6 27h52v22a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="#6cbcf5"/></svg>
+    <span>works</span>
+  </a>
+  <a href="#quests" class="item">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="#ffe3ee"/><path d="M20 44V30h12V20h12" fill="none" stroke="#ff5fa2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="44" r="4" fill="#ff5fa2"/><rect x="40" y="17" width="8" height="8" rx="1" fill="none" stroke="#ff5fa2" stroke-width="3"/></svg>
+    <span>quests</span>
+  </a>
+  <a href="#profile" class="item">
+    <!-- Sostituisci l'avatar con <img src="assets/profile.jpg" alt=""> -->
+    <span class="avatar" aria-hidden="true">WT</span>
+    <span>profile</span>
+  </a>
+</nav>
+<script src="js/puzzle.js"></script>
+</body>
+</html>

@@ -1,14 +1,14 @@
 (() => {
   // Bitmask per tile: Up=1, Right=2, Down=4, Left=8. This is the solved layout (5x5, row by row).
   const N = 5;
-  const SOL = [6,12,4,6,8,  7,7,9,5,4,  5,7,14,11,11,  1,5,7,14,12,  2,9,1,1,1];
+  const SOL = [6,12,4,6,8,  5,7,9,5,4,  5,7,14,11,9,  1,5,7,14,12,  2,9,1,1,1];
   const SRC = 12; // centre tile = source
   const TERMS = SOL.map((m, i) => i).filter(i => i !== SRC && (SOL[i] & (SOL[i] - 1)) === 0); // 8 squares
   const VEC = [[1, 0, -1], [2, 1, 0], [4, 0, 1], [8, -1, 0]];  // bit, dx, dy
   const NB  = [[1, 0, -1, 4], [2, 1, 0, 8], [4, 0, 1, 1], [8, -1, 0, 2]]; // bit, dc, dr, matching bit
 
   const cv = document.getElementById('puzzle'), ctx = cv.getContext('2d');
-  const hero = document.getElementById('hero');
+  const hero = document.getElementById('home');
   const countEl = document.getElementById('count'), levelsEl = document.getElementById('levels');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -36,9 +36,9 @@
     seen = compute();
     const n = TERMS.filter(i => seen.has(i)).length;
     solved = n === TERMS.length;
-    const level = solved ? 'High' : n < 4 ? 'Low' : 'Medium';
+    const level = solved ? 'Strong' : n < 4 ? 'Weak' : 'Growing';
     countEl.textContent = `${n}/${TERMS.length} element connected`;
-    levelsEl.innerHTML = `Resiliency: ${level}<br>Autopoiesis: ${level}`;
+    levelsEl.textContent = `${level} connection`;
     hero.classList.toggle('solved', solved);
   }
 
@@ -124,9 +124,11 @@
 
   // Allinea la griglia di sfondo all'angolo in alto a sinistra del puzzle (coordinate di documento).
   function syncGrid() {
-    const r = cv.getBoundingClientRect(), st = document.documentElement.style;
-    st.setProperty('--gx', (r.left + window.scrollX) + 'px');
-    st.setProperty('--gy', (r.top + window.scrollY) + 'px');
+    let x = 0, y = 0, el = cv;
+    while (el && !el.classList.contains('panel')) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+    const st = document.documentElement.style;
+    st.setProperty('--gx', x + 'px');
+    st.setProperty('--gy', y + 'px');
   }
   new ResizeObserver(syncGrid).observe(document.body);
   window.addEventListener('resize', syncGrid);
