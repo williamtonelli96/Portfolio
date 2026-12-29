@@ -36,19 +36,35 @@
   });
   highlight();
 
-  const docs = one('.nb-docs');
-  choiceBar(one('.nb-choices',docs), i => {
-    all('figure',docs).forEach((fig,j) => {
-      fig.inert = i!==j;
-      fig.classList.toggle('front',i===j);
+  // Keep the map controls in the article and the SVG viewBox in its own document.
+  for (const map of all('.nb-map')) {
+    const frame = one('iframe',map);
+    const buttons = all('button',map);
+    buttons.forEach(button => {
+      button.disabled=true;
+      button.addEventListener('click',() => {
+        frame.contentWindow?.postMessage({questMap:button.dataset.map},'*');
+      });
     });
-  });
+    function ready() { buttons.forEach(button=>button.disabled=false); }
+    frame.addEventListener('load',ready);
+    window.addEventListener('message',e=>{
+      if(e.source!==frame.contentWindow || e.data?.type!=='quest-map') return;
+      ready();
+      buttons.forEach(button=>{
+        if (!['in','out','reset'].includes(button.dataset.map)) {
+          button.setAttribute('aria-pressed',String(e.data.mode===button.dataset.map));
+        }
+      });
+    });
+    frame.contentWindow?.postMessage({questMap:'status'},'*');
+  }
   const highlights = [
-    [16,58,14,8,'Can I apply in time? The closing date sits beside the other constraints.'],
-    [39,51,17,8,'The location and hybrid format help applicants plan where they will work.'],
-    [60,51,23,16,'Applicants can check their academic field before reading the brief.'],
-    [39,59,15,7,'Applicants and available places are shown together.'],
-    [63,73,21,9,'The application action is visible without scrolling past the full description.']
+    [16,58,14,8,'Applicants can compare the deadline with their academic calendar while checking the other requirements.'],
+    [39,51,17,8,'The location and hybrid work arrangement help applicants plan how much time to spend on site.'],
+    [60,51,23,16,'Applicants can check whether their field of study is eligible before reading the full brief.'],
+    [39,59,15,7,'The number of applications appears next to the number of available places.'],
+    [63,73,21,9,'The Apply now button is visible without scrolling through the full description.']
   ];
   choiceBar(one('.nb-focus'), i => {
     const [x,y,w,h,body] = highlights[i];
@@ -59,8 +75,8 @@
 
   // A swipe on an input must not navigate away from the embedded case study.
   for (const type of ['touchstart','touchend','wheel']) {
-    all('.nb-demo').forEach(demo => demo.addEventListener(type, event => {
-      if (event.target.closest('input, textarea, select, .nb-scroll, .nb-form')) event.stopPropagation();
+    all('.nb-demo:not(.nb-form)').forEach(demo => demo.addEventListener(type, event => {
+      if (event.target.closest('input, textarea, select, .nb-scroll')) event.stopPropagation();
     }, {passive:true}));
   }
 
@@ -81,7 +97,7 @@
       return labels.map(label => {
         const button = el('button');
         const icon = selector==='.nb-stage'?'quest':label==='Suspended'?'cross':'folder';
-        const title = label==='All'?'All quests':label;
+        const title = label==='All'?'All Quests':label;
         button.append(el('i',undefined,'glyph '+icon),el('b',title));
         const count = el('span');
         button.append(count);
@@ -124,7 +140,7 @@
     const message = one('output',root);
     const address = one('input',root);
     const changeMail = one('.nb-contact button',root);
-    const labels = ['Start collecting thesis topics','Deadline quest application','Affiliation Check','Kick-off & Planning','Deadline collecting thesis topics','…','Final Delivery'];
+    const labels = ['Topic submissions open','Application deadline','Affiliation check','Kick-off and planning','Topic submissions close','…','Final submission'];
     const markers = ['','', '', '2','3','…','9'];
     const shapes = ['start','done','pending','pending','square','',''];
     let saved = [15,9,10,13,15], days = saved.slice(), editing = false;
@@ -192,7 +208,7 @@
       };
       handle.onpointermove=e=>{
         if (drag?.id!==e.pointerId) return;
-        move(i,drag.day+Math.round((e.clientX-drag.x)/(chart.clientWidth*.04)));
+        move(i,drag.day+Math.round((e.clientX-drag.x)/(chart.clientWidth*.03)));
       };
       handle.onlostpointercapture=()=>{drag=null;};
       return {item,day,weekday,handle,arrows};
@@ -212,8 +228,8 @@
         // Keep enough room between adjacent labels even on consecutive dates.
         let pos=(i+.5)*100/7;
         if (editing && handle) {
-          pos+=4*(days[i]-(i===2?10:13));
-          if (days[3]-days[2]<3) pos+=(i===2?-1:1)*(3-days[3]+days[2]);
+          pos+=3*(days[i]-(i===2?10:13));
+          if (days[3]-days[2]<3) pos+=(i===2?-.65:.65)*(3-days[3]+days[2]);
         }
         item.style.left=pos+'%';
         if (!day) return;
@@ -277,14 +293,14 @@
       editor.replaceChildren();
       sample.replaceChildren();
       out.textContent='';
-      const card=el('div','Explore quests','nb-token');
+      const card=el('div','Explore Quests','nb-token');
       sample.append(card);
       let update;
       if (i===0) {
         const variant=control('Variant',['Primary','Secondary','Danger','Outline']);
         const size=control('Height',[36,44,52]);
         const state=control('State',['Default','Hover','Focus','Pressed','Disabled']);
-        const btn=el('button','Explore quests','nb-example');
+        const btn=el('button','Explore Quests','nb-example');
         sample.replaceChildren(btn);
         update=()=>{
           btn.dataset.variant=variant.value;
@@ -304,7 +320,7 @@
       } else if (i===2) {
         const style=control('Text style',['Page title','Section title','Body','Label']);
         const copy=el('label','Preview text');
-        const input=el('input'); input.value='Explore quests'; input.maxLength=55;
+        const input=el('input'); input.value='Explore Quests'; input.maxLength=55;
         copy.append(input);editor.append(copy);
         update=()=>{
           const [size,weight]=[[36,800],[24,700],[16,400],[14,500]][style.selectedIndex];
@@ -345,7 +361,7 @@
       } else {
         const width=control('Viewport in px',[375,640,768,1024,1280,1536]);
         card.classList.add('nb-breakpoint');
-        card.replaceChildren(el('strong','Explore quests'),el('span','All Nordics'),el('span','Advanced filters'));
+        card.replaceChildren(el('strong','Explore Quests'),el('span','All Nordics'),el('span','Advanced filters'));
         update=()=>{
           const n=+width.value;
           card.style.width=Math.max(50,n/15.36)+'%';
@@ -356,7 +372,7 @@
       editor.oninput=update||null;
       if(update) update();
     }
-    choiceBar(one('.nb-choices',root),configure,['Buttons','Colors','Typography','Spacing','Corners & shadows','Icons','Breakpoints']);
+    choiceBar(one('.nb-choices',root),configure,['Buttons','Colours','Typography','Spacing','Corners & shadows','Icons','Breakpoints']);
   }
   playground();
 })();

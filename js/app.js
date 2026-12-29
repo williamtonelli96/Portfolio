@@ -7,20 +7,26 @@
   const PROJ = { 'nordic-bridge': 'work/nordic-bridge.html', aurora: 'work/aurora.html',
                  'scu-recensioni': 'work/scu-recensioni.html', 'comune-rivalta': 'work/comune-rivalta.html' };
   const MOVES = { home: { right: 'timeline', down: 'works' }, timeline: { left: 'home' }, works: { up: 'home' } };
-  const DY = 65.7; // vh: the bottom branch (89.7vh) meets the next page's entry line (24vh)
+  // Match the next project’s 24% entry to the centre of the exit button.
+  function exitOffset() {
+    const exit = frame(active).contentDocument?.querySelector('.en-next');
+    if (!exit) return 65.7;
+    const rect = exit.getBoundingClientRect();
+    return 100 * (rect.top + rect.height / 2) / frame(active).clientHeight - 24;
+  }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const panels = [...document.querySelectorAll('.panel')];
   let active = pa, idle = pb, cur = 'home', busy = false, after = null, queued = null, timer = 0, cool = 0;
 
   const isProj = n => n in PROJ;
   const frame = p => p.querySelector('iframe');
-  const place = (p, x, y) => { p.style.left = x + 'vw'; p.style.top = y + 'vh'; };
+  const place = (p, x, y) => { p.style.left = x + 'vw'; p.style.top = y + '%'; };
   const name = () => { const h = location.hash.slice(1); return (h in POS || h in PROJ) ? h : 'home'; };
   const setInert = () => panels.forEach(p => { p.inert = !(p.id === cur || (isProj(cur) && p === active)); });
 
   function pan(x, y, instant, then) {
     world.style.transition = instant ? 'none' : '';
-    world.style.transform = `translate(${-x}vw, ${-y}vh)`;
+    world.style.transform = `translate(${-x}vw, ${-y}%)`;
     if (instant) { world.offsetWidth; world.style.transition = ''; busy = false; return; }
     busy = true; after = then || null;
     clearTimeout(timer); timer = setTimeout(settle, reduce ? 50 : 1300);
@@ -47,7 +53,7 @@
   function teleport() {
     world.style.transition = 'none';
     place(idle, 100, 100);
-    world.style.transform = 'translate(-100vw, -100vh)';
+    world.style.transform = 'translate(-100vw, -100%)';
     world.offsetWidth; world.style.transition = '';
     [active, idle] = [idle, active];
     idle.style.visibility = 'hidden';
@@ -57,7 +63,7 @@
   function toSlot() {
     world.style.transition = 'none';
     place(active, 100, 100);
-    world.style.transform = 'translate(-100vw, -100vh)';
+    world.style.transform = 'translate(-100vw, -100%)';
     world.offsetWidth; world.style.transition = '';
   }
 
@@ -68,6 +74,7 @@
       if (n === cur) return;
       busy = true;
       if (isProj(cur)) { // next project: diagonal slide
+        const DY = exitOffset();
         place(idle, 200, 100 + DY);
         load(idle, PROJ[n], () => { cur = n; pan(200, 100 + DY, false, teleport); });
       } else if (cur === 'timeline') { // from Timeline: horizontal slide, then the page goes back to its home slot
@@ -86,7 +93,9 @@
   addEventListener('hashchange', () => show(name()));
 
   function move(dir) { const t = (MOVES[cur] || {})[dir]; if (t) go(t); }
-  function innerScroll(dir) { // the works list may scroll on short screens
+  function innerScroll(dir) {
+    // Let the mobile timeline and the list keep their own scroll gestures.
+    if (cur === 'timeline') return dir === 'left' && document.getElementById('timeline').scrollLeft > 0;
     if (cur !== 'works') return false;
     const w = document.getElementById('works');
     return (dir === 'down' && w.scrollTop + w.clientHeight < w.scrollHeight - 2) || (dir === 'up' && w.scrollTop > 0);
@@ -99,12 +108,20 @@
     if (!innerScroll(dir)) move(dir);
   }, { passive: true });
   let t0 = null;
-  addEventListener('touchstart', e => { t0 = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  addEventListener('touchstart', e => {
+    t0 = e.touches.length === 1 ? {
+      x:e.touches[0].clientX, y:e.touches[0].clientY,
+      insideList:innerScroll('up'), insideTimeline:innerScroll('left')
+    } : null;
+  }, { passive: true });
   addEventListener('touchend', e => {
     if (!t0 || Date.now() < cool) return;
-    const dx = e.changedTouches[0].clientX - t0[0], dy = e.changedTouches[0].clientY - t0[1]; t0 = null;
+    const start = t0;
+    t0 = null;
+    const dx = e.changedTouches[0].clientX - start.x, dy = e.changedTouches[0].clientY - start.y;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 70) return;
     const dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'right' : 'left') : (dy < 0 ? 'down' : 'up');
+    if ((dir === 'up' && start.insideList) || (dir === 'left' && start.insideTimeline)) return;
     if (!innerScroll(dir)) move(dir);
   }, { passive: true });
   addEventListener('keydown', e => {
@@ -170,6 +187,20 @@
     const off = () => worksEl.classList.remove('hov');
     c.addEventListener('mouseenter', on); c.addEventListener('focus', on);
     c.addEventListener('mouseleave', off); c.addEventListener('blur', off);
+  });
+
+  document.querySelectorAll('.contacts-toggle').forEach(toggle => {
+    const menu = toggle.parentElement;
+    const close = () => toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+    });
+    document.addEventListener('click', e => { if (!toggle.contains(e.target)) close(); });
+    document.addEventListener('focusin', e => { if (!menu.contains(e.target)) close(); });
+    menu.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { close(); toggle.focus(); }
+    });
+    addEventListener('hashchange', close);
   });
 
   show(name(), true);

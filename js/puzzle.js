@@ -37,28 +37,47 @@
     const n = TERMS.filter(i => seen.has(i)).length;
     solved = n === TERMS.length;
     const level = solved ? 'Strong' : n < 4 ? 'Weak' : 'Growing';
-    countEl.textContent = `${n}/${TERMS.length} element connected`;
+    countEl.textContent = `${n}/${TERMS.length} connected`;
     levelsEl.textContent = `${level} connection`;
     hero.classList.toggle('solved', solved);
   }
 
+  let introFrame = 0;
+  function stopIntro() {
+    if (!introFrame) return;
+    cancelAnimationFrame(introFrame);
+    introFrame = 0;
+    ang = rot.map(r => r * Math.PI / 2);
+  }
   function shuffle() {
+    stopIntro();
     do { rot = SOL.map(() => Math.floor(Math.random() * 4)); }
     while (TERMS.every(i => compute().has(i)));
     ang = rot.map(r => r * Math.PI / 2);
     update(); draw();
   }
 
-  function draw() {
+  function draw(elapsed) {
     const cs = getComputedStyle(document.documentElement);
     const v = n => cs.getPropertyValue(n).trim();
     ctx.clearRect(0, 0, size, size);
     for (let i = 0; i < N * N; i++) {
       const x = (i % N) * s, y = ((i / N) | 0) * s;
-      ctx.fillStyle = v('--tile'); ctx.fillRect(x, y, s, s);
-      ctx.strokeStyle = v('--tile-line'); ctx.lineWidth = 1; ctx.strokeRect(x + .5, y + .5, s - 1, s - 1);
+      ctx.save();
+      ctx.translate(x + s / 2, y + s / 2);
+      if (elapsed !== undefined) {
+        // A diagonal wave of quarter turns ends at the playable orientations.
+        const delay = (i % N + Math.floor(i / N)) * 55;
+        const t = Math.max(0, Math.min(1, (elapsed - delay) / 490));
+        const angle = (t * t * (3 - 2 * t) - 1) * Math.PI / 2;
+        const scale = 1 / (Math.cos(angle) - Math.sin(angle));
+        ctx.rotate(angle);
+        ctx.scale(scale, scale);
+      }
+      ctx.fillStyle = v('--tile'); ctx.fillRect(-s / 2, -s / 2, s, s);
+      ctx.strokeStyle = v('--tile-line'); ctx.lineWidth = 1; ctx.strokeRect(.5 - s / 2, .5 - s / 2, s - 1, s - 1);
       const col = solved ? v('--solved') : (seen.has(i) ? v('--on') : v('--off'));
-      ctx.save(); ctx.translate(x + s / 2, y + s / 2); ctx.rotate(ang[i]);
+      ctx.rotate(ang[i]);
       pipe(SOL[i], col, i === SRC, v('--tile'));
       ctx.restore();
     }
@@ -94,7 +113,7 @@
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
 
-  function turn(i) { rot[i]++; focus = i; update(); kick(); }
+  function turn(i) { stopIntro(); rot[i]++; focus = i; update(); kick(); }
 
   cv.addEventListener('click', e => {
     const r = cv.getBoundingClientRect();
@@ -136,4 +155,27 @@
   if (document.fonts) document.fonts.ready.then(syncGrid);
 
   shuffle();
+  if (!reduce && (!location.hash || location.hash === '#home')) {
+    hero.classList.add('intro');
+    const start = performance.now() + 670;
+    function preview(now) {
+      if (now - start >= 930 || hero.inert) {
+        stopIntro();
+        draw();
+        return;
+      }
+      draw(now - start);
+      introFrame = requestAnimationFrame(preview);
+    }
+    introFrame = requestAnimationFrame(preview);
+    // Let keyboard and pointer users skip the reveal immediately.
+    const finish = () => {
+      hero.classList.remove('intro');
+      stopIntro();
+      draw();
+    };
+    hero.addEventListener('pointerdown', finish, {once:true});
+    hero.addEventListener('focusin', finish, {once:true});
+    window.addEventListener('hashchange', finish, {once:true});
+  }
 })();

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>William Tonelli – UX/UI &amp; Systemic Designer</title>
-<meta name="description" content="Design solutions by connections.">
+<meta name="description" content="Design Solution By connection.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@800&family=Roboto+Mono:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=contact1">
 </head>
 <body class="app">
 <div class="world" id="world">
@@ -17,26 +17,44 @@
   <div class="hdr">
     <i class="stub"></i>
     <a class="namebox" href="#home">William Tonelli</a>
-    <i class="stub t" style="top:14vh"></i>
+    <i class="stub t"></i>
     <div class="tagbox">UX/UI &amp; Systemic Designer<br>currently: <a href="https://www.interreg-npa.eu/projects/nordic-bridge/home/">@Nordic Bridge</a></div>
-    <nav class="hnav" aria-label="Contacts"><a href="https://www.linkedin.com/in/william-tonelli-310505129/">Linkedin</a><a href="mailto:william.tonelli96@gmail.com">Email</a><a href="#">Resume</a></nav>
+    <nav class="hnav" aria-label="Contacts">
+      <button type="button" class="contacts-toggle" aria-expanded="false">Contact</button>
+      <div class="contact-list">
+        <a href="https://www.linkedin.com/in/william-tonelli-310505129/">LinkedIn</a>
+        <a href="mailto:william.tonelli96@gmail.com">Email</a>
+        <a href="assets/CV_William%20Tonelli%20ENG%202026.pdf">Resume</a>
+      </div>
+    </nav>
   </div>
   <i class="trunk"></i><i class="hl"></i>
-  <h1 class="title"><span class="w l1">Design</span> <span class="w l2">solutions</span> <span class="w r1">by</span> <span class="w r2">connections</span></h1>
+  <h1 class="title"><span class="title-part"><span class="w l1">Design</span> <span class="w l2">Solution</span></span> <span class="title-part"><span class="w r1">By</span> <span class="w r2">connection</span></span></h1>
   <div class="pz">
-    <div class="meta"><p id="count" role="status" aria-live="polite">0/8 element connected</p><p id="levels">Weak connection</p></div>
-    <canvas id="puzzle" tabindex="0" role="application" aria-label="Pipe puzzle. Move with the arrow keys, rotate a tile with Enter or Space. Connect all 8 squares to the centre."></canvas>
-    <button id="shuffle" type="button">shuffle</button>
+    <div class="meta"><p id="count" role="status" aria-live="polite">0/8 connected</p><p id="levels">Weak connection</p></div>
+    <canvas id="puzzle" tabindex="0" role="application" aria-describedby="how-to-play" aria-label="Pipe puzzle. Move with the arrow keys, rotate a tile with Enter or Space. Connect all 8 squares to the centre."></canvas>
+    <div class="game-tools">
+      <p id="how-to-play">Click a tile to rotate it. Connect all 8 squares.</p>
+      <button id="shuffle" type="button">Shuffle</button>
+    </div>
   </div>
-  <a class="tlabel" href="#timeline">Timeline</a>
-  <a class="vlabel" href="#works">Works</a>
+  <p class="path-help">Follow the path to explore the portfolio.</p>
+  <a class="tlabel" href="#timeline">Timeline<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></svg></a>
+  <a class="vlabel" href="#works"><span>Works</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v16m-7-7 7 7 7-7"/></svg></a>
 </section>
 
 <section class="panel" id="timeline" aria-label="Timeline">
   <div class="hdr">
     <i class="stub"></i>
     <a class="namebox" href="#home">William Tonelli</a>
-    <nav class="hnav" aria-label="Contacts"><a href="#">Linkedin</a><a href="mailto:">Email</a><a href="#">Resume</a></nav>
+    <nav class="hnav" aria-label="Contacts">
+      <button type="button" class="contacts-toggle" aria-expanded="false">Contact</button>
+      <div class="contact-list">
+        <a href="https://www.linkedin.com/in/william-tonelli-310505129/">LinkedIn</a>
+        <a href="mailto:william.tonelli96@gmail.com">Email</a>
+        <a href="assets/CV_William%20Tonelli%20ENG%202026.pdf">Resume</a>
+      </div>
+    </nav>
   </div>
   <i class="trunk"></i><i class="hl"></i>
   <div class="tl">
@@ -59,9 +77,9 @@
     <button class="node on" data-b="nordic" style="left:82.9%;top:32.1%" aria-label="Nordic Bridge: show the project"></button>
 
     <p class="tlb" style="left:11.05%;top:54.4%">Liceo Artistico Artemisia Gentileschi<br>Carrara, Italy</p>
-    <p class="tlb" style="left:15.4%;top:38.8%;width:20vw">Bachelor degree Product Design and Visual Communication<br>Politecnico di Torino<br>Turin, Italy</p>
+    <p class="tlb" style="left:15.4%;bottom:calc(52.1% + 1rem);width:20%">Bachelor degree Product Design and Visual Communication<br>Politecnico di Torino<br>Turin, Italy</p>
     <p class="tlb" style="left:32.9%;top:49.6%">Systemic Design Master degree<br>Politecnico di Torino<br>Turin, Italy</p>
-    <p class="tlb" style="left:57.8%;top:41%">M 1.4.1 PNRR<br>Rivalta of Turin Municipality<br>Turin, Italy</p>
+    <p class="tlb" style="left:57.8%;bottom:calc(52.1% + 1rem)">M 1.4.1 PNRR<br>Rivalta of Turin Municipality<br>Turin, Italy</p>
     <p class="tlb" style="right:22.5%;top:77.7%;text-align:right">Civil Service<br>CISV ETS<br>Louga, Senegal</p>
     <p class="tlb" style="left:79.8%;top:77.7%">SCU Recensioni<br>Personal Project<br>Louga, Senegal</p>
     <p class="tlb" style="left:83.7%;top:34%">Nordic Bridge<br>Interreg IVY<br>Bodø, Norway</p>
@@ -77,11 +95,22 @@
   <div class="hdr">
     <i class="stub t"></i>
     <a class="namebox t" href="#home">William Tonelli</a>
-    <nav class="hnav" aria-label="Contacts"><a href="#">Linkedin</a><a href="mailto:">Email</a><a href="#">Resume</a></nav>
+    <nav class="hnav" aria-label="Contacts">
+      <button type="button" class="contacts-toggle" aria-expanded="false">Contact</button>
+      <div class="contact-list">
+        <a href="https://www.linkedin.com/in/william-tonelli-310505129/">LinkedIn</a>
+        <a href="mailto:william.tonelli96@gmail.com">Email</a>
+        <a href="assets/CV_William%20Tonelli%20ENG%202026.pdf">Resume</a>
+      </div>
+    </nav>
   </div>
   <i class="trunk"></i><i class="rail2"></i>
+  <div class="works-heading">
+    <h1>Case studies</h1>
+    <p>Click a project to explore the case study.</p>
+  </div>
   <ul class="cards">
-    <li class="row"><a class="card c1" href="#nordic-bridge"><div><h2>Nordic Bridge</h2><p class="t">Service design · Mobile UX · Usability test</p></div><p class="d">A challenge-driven collaboration portal to connect society and academia</p></a></li>
+    <li class="row"><a class="card c1" href="#nordic-bridge"><div><h2>Nordic Bridge</h2><p class="t">Service design · Mobile UX · Usability test</p></div><p class="d">A challenge-driven collaboration portal to connect society and academia</p><img src="assets/nordic-bridge.jpg" srcset="assets/nordic-bridge/responsive/nordic-bridge-480.jpg 480w, assets/nordic-bridge/responsive/nordic-bridge-960.jpg 960w, assets/nordic-bridge.jpg 1440w" sizes="(max-width: 900px) 84vw, (max-height: 650px) 84vw, 71.3vw" alt="" width="1440" height="772"></a></li>
     <li class="row"><a class="card c2" href="#aurora"><div><h2>Aurora</h2><p class="t">Project · details coming soon</p></div></a></li>
     <li class="row"><a class="card c3" href="#scu-recensioni"><div><h2>SCU Recensioni</h2><p class="t">Service design · Open data · Privacy by design</p></div><p class="d">An open, anonymous review platform where civil service volunteers share their stories</p></a></li>
     <li class="row"><a class="card c4" href="#comune-rivalta"><div><h2>M1.4.1 PNRR</h2><p class="t">Public sector · Content design · Service design</p></div><p class="d">Citizen service experience in the municipality of Rivalta di Torino</p></a></li>
@@ -92,7 +121,8 @@
 <section class="panel proj" id="pb" aria-label="Project" inert><iframe title="Project page" src="about:blank"></iframe></section>
 
 </div>
-<script src="js/puzzle.js"></script>
-<script src="js/app.js"></script>
+<script src="js/puzzle.js?v=path3"></script>
+<script src="js/app.js?v=path3"></script>
+<script src="js/email.js"></script>
 </body>
 </html>
