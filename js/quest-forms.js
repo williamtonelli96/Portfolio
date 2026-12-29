@@ -4,7 +4,7 @@
   const proposed = document.querySelector('.new-form');
   const types = ['MA Thesis','BA Thesis','PhD research','Innovation Project','Educational Activity','Open call'];
   const subjects = ['Computer Science, Data and Digital Systems','Engineering and Applied Technologies','Business, Economics and Management','Health, Welfare and Life Sciences','Education and Pedagogy','Environmental, Climate and Sustainability Studies','Marine, Fisheries and Aquaculture Sciences','Agriculture, Bioeconomy and Animal Sciences','Tourism, Hospitality and Experience Economies','Social Sciences, Governance and Regional Studies','Arts, Design, Media and Cultural Studies'];
-  const steps = ['General data','Who can apply','Quest detail','Attachment','Summary'];
+  const steps = ['General info','Eligibility','Details','Attachments','Summary'];
   const setup = ['Hybrid','On site','Remote'];
   const tag = title => title.replace('*','<em>*</em>');
   const field = (name,title,placeholder='',attributes='') =>
@@ -37,8 +37,8 @@
         ${field('title','Quest Title','e.g. Sustainable Packaging Alternatives','required')}
         ${editor('Description')}
         <div class="q-grid">
-          ${field('company','Organization Name','Company or Entity Name')}
-          ${select('orgType','Organization Type',['Company','University','Public sector','Community'])}
+          ${field('company','Organisation Name','Company or Entity Name')}
+          ${select('orgType','Organisation Type',['Company','University','Public sector','Community'])}
           ${field('contact','Contact Name','Full Name')}
           ${field('email','Contact Email','email@example.com','type="email"')}
           ${field('deadline','Deadline','','type="date"')}
@@ -51,7 +51,7 @@
         </div>
         <div class="q-grid">
           ${select('type','Collaboration Type',['Open Call',...types.slice(0,-1)])}
-          ${field('seats','Seats Available','','type="number" min="1" value="1"')}
+          ${field('seats','Places Available','','type="number" min="1" value="1"')}
         </div>
         ${select('subject','Academic Subjects',['Select primary subject',...subjects])}
         ${field('tags','Keywords / Tags (comma separated)','e.g. AI, Sustainability, Design')}
@@ -102,18 +102,18 @@
     proposed.innerHTML=`
       <div class="q-steps">${steps.map(name=>`<button type="button">${name}</button>`).join('')}</div>
       <fieldset class="q-card">
-        <h5>Organization data</h5>
+        <h5>Organisation details</h5>
         <div class="q-grid thirds">
-          ${field('company','Organization Name','','value="Lofotkraft" readonly')}
+          ${field('company','Organisation Name','','value="Lofotkraft" readonly')}
           ${field('email','Contact Email','','value="Lofotkraft@example.com" readonly')}
-          ${field('orgType','Organization Type','','value="Company" readonly')}
+          ${field('orgType','Organisation Type','','value="Company" readonly')}
         </div>
         ${field('contact','Contact Name*','e.g. Ewan McMillan','value="Ewan McMillan"')}
       </fieldset>
       <fieldset class="q-card">
         <h5>Who are you looking for?</h5>
         <div class="q-grid criteria">
-          ${field('seats','Seats available*','','type="number" value="1" min="1"')}
+          ${field('seats','Places available*','','type="number" value="1" min="1"')}
           ${checks('type','Collaboration type*',types,[0,2])}
           ${checks('subject','Academic Subjects*',subjects,[0,1,2,9])}
         </div>
@@ -125,19 +125,19 @@
         <div class="q-date" aria-live="polite"></div>
         <div class="q-seasons">
           <label><input type="radio" name="season" value="Spring" checked><span>Spring</span></label>
-          <label><input type="radio" name="season" value="Fall"><span>Fall</span></label>
+          <label><input type="radio" name="season" value="Autumn"><span>Autumn</span></label>
         </div>
         <div class="q-grid periods">
-          <div><b>Spring 2027</b><p>10 academic programs</p><small>8 open · 2 closing soon</small>
+          <div><b>Spring 2027</b><p>10 academic programmes</p><small>8 open · 2 closing soon</small>
             <strong>Nord University</strong>Faculty of Social Sciences
             <strong>Lapland University of Applied Sciences</strong>Business, Economics and Management
             <strong>Hólar University</strong>Faculty of Social Sciences</div>
-          <div><b>Fall 2027</b><p>32 faculties</p><strong>Norway</strong>Nord University
+          <div><b>Autumn 2027</b><p>32 faculties</p><strong>Norway</strong>Nord University
             <strong>Finland</strong>Lapland University of Applied Sciences<strong>Iceland</strong>Hólar University</div>
         </div>
       </fieldset>
       <fieldset class="q-card">
-        <h5>Quest detail</h5>
+        <h5>Quest details</h5>
         <div class="q-grid">
           <div>
             ${field('title','Quest Title*','e.g. Socioeconomic Impacts of Andøya Space Growth','value="Socioeconomic Impacts of Andøya Space Growth"')}
@@ -153,13 +153,13 @@
             ${select('setup','Work setup*',setup)}
             <div class="q-grid">
               ${['language','location'].map((name,i)=>`<div>${select(name,i?'Country and region*':'Work language*',i?['Andøy, Norway','Bodø, Norway','Uusimaa, Finland']:['English','Norwegian','Finnish'])}
-                <button type="button" class="q-add" data-name="${name}">Add other working ${name} ＋</button></div>`).join('')}
+                <button type="button" class="q-add" data-name="${name}">Add ${i?'location':'language'} ＋</button></div>`).join('')}
             </div>
           </div>
         </div>
       </fieldset>
       <fieldset class="q-card">
-        <h5>Attachment</h5>
+        <h5>Attachments</h5>
         <label class="q-drop"><span>⇧</span>Drop your file here or <u>select a file</u><input type="file" multiple></label>
         <div>Attachment list<em>*</em></div><div class="q-files"></div>
         <small>Only file names appear in this demo.</small>
@@ -186,7 +186,7 @@
       button.onclick=()=>{
         const input=document.createElement('input');
         input.name=button.dataset.name;
-        input.placeholder='Other '+input.name;
+        input.placeholder=input.name==='language'?'Other language':'Other location';
         input.setAttribute('aria-label',input.placeholder);
         button.before(input);
         input.focus();
@@ -206,8 +206,8 @@
       get('.q-date').textContent='Your Quest deadline · '+selected.toLocaleDateString('en-GB',{dateStyle:'long'});
       const cursor=new Date(selected);
       cursor.setDate(1);
-      const start=cursor.getDay();
-      for (const name of ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']){
+      const start=(cursor.getDay()+6)%7;
+      for (const name of ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']){
         const label=document.createElement('small'); label.textContent=name; month.append(label);
       }
       while (cursor.getMonth()===selected.getMonth()){
@@ -268,8 +268,11 @@
       text(root,'p',value('short'));
       text(root,'strong',[value('company'),value('orgType'),value('contact'),value('email')].join(' · '));
       const facts=text(root,'dl','');
-      for(const [key,name] of [['funding','Funding'],['amount','Budget'],['location','Location'],['setup','Work setup'],['deadline','Deadline'],['seats','Seats']]){
-        if(value(key)){text(facts,'dt',name);text(facts,'dd',value(key));}
+      for(const [key,name] of [['funding','Funding'],['amount','Budget'],['location','Location'],['setup','Work setup'],['deadline','Deadline'],['seats','Places']]){
+        const content=value(key);
+        if (!content) continue;
+        text(facts,'dt',name);
+        text(facts,'dd',key==='deadline'?new Date(content+'T12:00:00').toLocaleDateString('en-GB'):content);
       }
       const body=text(root,'div','');
       const context=text(body,'div',''), detail=text(body,'div','');
@@ -292,6 +295,7 @@
     }
     let current=0;
     function show(i,focus=true){
+      const direction=Math.sign(i-current);
       current=i;
       cards.forEach((card,j)=>{
         card.hidden=i!==j;
@@ -302,6 +306,9 @@
       back.disabled=!i;
       next.textContent=i===4?'Submit Quest':'Next';
       if (focus){
+        if(direction && cards[i].animate && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+          cards[i].animate([{transform:'translateX('+direction*6+'%)',opacity:.4},{transform:'none',opacity:1}],{duration:200,easing:'ease-out'});
+        }
         tabs[i].focus({preventScroll:true});
         if(tabs[i].getBoundingClientRect().top<95) tabs[i].scrollIntoView({block:'center'});
       }
