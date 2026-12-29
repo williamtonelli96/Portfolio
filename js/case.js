@@ -4,13 +4,14 @@
   const secs = [...document.querySelectorAll('main section[id]')];
   const items = [...document.querySelectorAll('.rail li')];
   const rail = document.querySelector('.nordic-bridge .rail');
-  const compact = rail && matchMedia('(width < 901px)');
+  const compact = rail && matchMedia('(max-width: 900.98px)');
   let cur = 0;
 
   if (rail) {
     const expand = rail.querySelector('.rail-expand');
     const list = rail.querySelector('ol');
     function setExpanded(open) {
+      rail.classList.toggle('is-expanded', open);
       expand.hidden = !compact.matches;
       expand.setAttribute('aria-expanded', String(open));
       list.inert = compact.matches && !open;
@@ -95,7 +96,7 @@ document.querySelectorAll('.nordic-bridge .creation-comparison').forEach(track =
   const controls = track.previousElementSibling;
   const buttons = [...controls.querySelectorAll('button')];
   const panels = [...track.children];
-  const compact = matchMedia('(width < 901px)');
+  const compact = matchMedia('(max-width: 900.98px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const scrolling = () => compact.matches || track.hasAttribute('data-swipe');
   const interval = () => (track.scrollWidth - track.clientWidth) / (panels.length - 1);
@@ -439,7 +440,7 @@ function setupCaseMenu(selector, inlineAt) {
   // Follow the same link for a tap, a leftward swipe or a rightward trackpad scroll.
   // Inside the portfolio the click handler below also runs the project transition.
   if (next) {
-    const compact = matchMedia('(width < 901px)');
+    const compact = matchMedia('(max-width: 900.98px)');
     const canAdvance = () => compact.matches && atEnd() &&
       !document.querySelector('.nordic-bridge [aria-expanded="true"]');
     let cooldown = 0;

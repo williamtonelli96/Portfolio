@@ -197,7 +197,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:17vh;z-index:
 .nordic-bridge .check-description{border-left:3px solid var(--c);padding-left:1rem}
 .nordic-bridge .fn{min-height:44px;font-size:.875rem}
 .nordic-bridge .fn[aria-pressed=true]{text-decoration:underline;text-underline-offset:.2em}
-@media (width < 901px){
+@media (max-width:900.98px){
   .nordic-bridge .flow{display:grid;grid-template-columns:1fr;gap:0;margin-top:1rem}
   .nordic-bridge .fn{border-width:0 0 0 3px;border-style:solid;padding:.5rem 1rem;margin-left:.4rem}
   .nordic-bridge .fn::before{top:calc(50% - .35rem);left:calc(-.35rem - 1.5px)}
@@ -418,7 +418,7 @@ html:has(.figure-viewer[open]){overflow:hidden}
   color:var(--line);
   font:400 .9375rem/1.45 var(--sans);
 }
-@media (width < 760px){
+@media (max-width:759.98px){
   .viewer-controls{
     grid-template-columns:1fr auto;
     padding:.25rem .65rem .65rem;
@@ -502,7 +502,7 @@ html:has(.figure-viewer[open]){overflow:hidden}
   align-items:center;
   min-height:44px;
 }
-@media (width < 901px){
+@media (max-width:900.98px){
   .nordic-bridge{
     --tx:max(44px,6vw);
     --path-top:clamp(2rem,7vh,3rem);
@@ -544,6 +544,7 @@ html:has(.figure-viewer[open]){overflow:hidden}
   .nordic-bridge .hnav{gap:1rem;font-size:.9rem}
   .nordic-bridge .case{
     padding-top:var(--article-top);
+    padding-left:calc(var(--index-width) + .25rem);
     padding-bottom:calc(10.3vh + .6rem);
   }
   .nordic-bridge main section{scroll-margin-top:var(--article-top)}
@@ -594,7 +595,7 @@ html:has(.figure-viewer[open]){overflow:hidden}
     height:44px;
   }
 }
-@media (width < 600px){
+@media (max-width:599.98px){
   .nordic-bridge .contact-toggle{
     border:0;
     padding:0;
@@ -632,10 +633,14 @@ html:has(.figure-viewer[open]){overflow:hidden}
 }
 
 /* Keep the same path from the name to Works and the section nodes at every width. */
-@media (width < 901px){
+@media (max-width:900.98px){
   .nordic-bridge .rail{
-    position:static;
-    margin:0 0 1rem;
+    position:fixed;
+    top:calc(var(--jy) + 5vh);
+    left:0;
+    width:var(--index-width);
+    height:calc(75vh - var(--jy));
+    margin:0;
     padding:0;
     background:none;
     border:0;
@@ -679,7 +684,7 @@ html:has(.figure-viewer[open]){overflow:hidden}
     color:var(--ink);
     outline-offset:-4px;
   }
-  .nordic-bridge .rail ol[inert] a{padding-right:0}
+  .nordic-bridge .rail-expand[aria-expanded="false"] + ol a{padding-right:0}
   .nordic-bridge .rail a::before{
     content:counter(section) ".";
     flex:none;
@@ -700,17 +705,9 @@ html:has(.figure-viewer[open]){overflow:hidden}
     outline-offset:-4px;
     cursor:pointer;
   }
-  .nordic-bridge .case:has(.rail-expand:not([hidden])){
-    padding-left:calc(var(--index-width) + .25rem);
-  }
-  .nordic-bridge .rail:has(.rail-expand:not([hidden])){
-    position:fixed;
-    inset:calc(var(--jy) + 5vh) auto 20vh 0;
-    width:var(--index-width);
-  }
-  .nordic-bridge .rail ol[inert] span{display:none}
+  .nordic-bridge .rail:not(.is-expanded) ol span{display:none}
   .nordic-bridge .rail-expand[aria-expanded="true"]{display:none}
-  .nordic-bridge .rail:has(.rail-expand[aria-expanded="true"]){
+  .nordic-bridge .rail.is-expanded{
     width:min(90vw,calc(var(--index-width) + 12rem));
   }
   .nordic-bridge .rail-expand[aria-expanded="true"] + ol{
@@ -719,7 +716,7 @@ html:has(.figure-viewer[open]){overflow:hidden}
     filter:drop-shadow(3px 2px 6px #0002);
   }
 }
-@media (width < 901px) and (prefers-reduced-motion:no-preference){
+@media (max-width:900.98px) and (prefers-reduced-motion:no-preference){
   .nordic-bridge .rail-expand[aria-expanded="true"] + ol{
     animation:reveal-section-labels .18s ease-out;
   }
