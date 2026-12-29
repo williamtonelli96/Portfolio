@@ -1,1 +1,13 @@
 .DS_Store
+/Screenshot*.png
+
+/docs/STRATEGY.md
+/docs/NORDIC_BRIDGE.md
+
+# Local source materials are retained for future updates, not deployed.
+/assets/*
+!/assets/nordic-bridge.jpg
+!/assets/scu-recensioni.jpg
+!/assets/nordic-bridge/
+!/assets/nordic-bridge/*
+/docs/

@@ -1,120 +1,354 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nordic Bridge – William Tonelli</title>
-<meta name="description" content="Service design and UX for Nordic Bridge, a challenge-driven portal connecting academia and society.">
+<meta name="description" content="Service design e UX per Nordic Bridge, il portale che collega università e territorio attraverso sfide concrete.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@800&family=Roboto+Mono:wght@400;500&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/case.css">
+<link rel="stylesheet" href="../css/nordic.css">
 </head>
-<body>
-<div class="hdr">
+<body class="nordic-bridge">
+<header class="hdr">
   <i class="stub"></i>
   <a class="namebox" href="../index.html">William Tonelli</a>
-   <nav class="hnav" aria-label="Contacts"><a href="https://www.linkedin.com/in/william-tonelli-310505129/">Linkedin</a><a href="mailto:william.tonelli96@gmail.com">Email</a><a href="#">Resume</a></nav>
+  <nav class="hnav" aria-label="Contatti">
+    <button class="contact-toggle" type="button" aria-controls="contact-links" aria-expanded="false" hidden>Contatti</button>
+    <div id="contact-links">
+      <a href="https://www.linkedin.com/in/william-tonelli-310505129/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:william.tonelli96@gmail.com">Email</a>
+      <a href="../assets/CV_William%20Tonelli%20ENG%202026.pdf" target="_blank" rel="noopener" aria-label="Curriculum (PDF, si apre in una nuova scheda)">Curriculum</a>
+    </div>
+  </nav>
+</header>
 
 <div class="branches">
   <i class="tb"></i><i class="tf"></i>
-  <a class="bw" href="../index.html#works"><span>Works</span><b>←</b></a>
+  <a class="bw" href="../index.html#works"><span>Progetti</span><b>←</b></a>
   <div class="bn"><a href="aurora.html">Aurora Project <b>→</b></a></div>
 </div>
 
 <div class="case" id="case">
-  <nav class="rail" aria-label="Sections">
-    <ol>
-      <li><a href="#tldr">Overview</a></li>
-      <li><a href="#background">Background</a></li>
-      <li><a href="#problem">Problem</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#product">Final product</a></li>
-      <li><a href="#impact">Impact</a></li>
-      <li><a href="#reflections">Reflections</a></li>
+  <nav class="rail" aria-label="Sezioni">
+    <button class="rail-expand" type="button" aria-label="Mostra i titoli delle sezioni" aria-expanded="false" aria-controls="section-list" hidden></button>
+    <ol id="section-list">
+      <li><a href="#tldr"><span>Panoramica</span></a></li>
+      <li><a href="#background"><span>Contesto</span></a></li>
+      <li><a href="#problem"><span>Problema</span></a></li>
+      <li><a href="#process"><span>Processo</span></a></li>
+      <li><a href="#product"><span>Progettazione</span></a></li>
+      <li><a href="#impact"><span>Risultati</span></a></li>
+      <li><a href="#reflections"><span>Riflessioni</span></a></li>
     </ol>
   </nav>
 
   <main>
     <section id="tldr">
-      <p class="label">Interreg NPA · Nord Universitet, Bodø</p>
+      <p class="label">Interreg NPA · Nord University, Bodø</p>
       <h1>Nordic Bridge</h1>
-      <ul class="tags"><li>Service design</li><li>Mobile UX</li><li>Usability testing</li><li>Web portal</li></ul>
-      <p>Nordic Bridge is a challenge-driven digital portal that connects academia and society. Companies publish real challenges, and students answer them through their theses.</p>
-      <p>As an Interreg Volunteer Youth and Project Partner, I work on UX and service design for the portal.</p>
+      <p class="case-subtitle">Progettare un portale digitale per collaborare a progetti che nascono da sfide concrete</p>
+      <ul class="tags"><li>Service design</li><li>Ricerca UX</li><li>Progettazione del prodotto</li><li>Design system</li></ul>
+      <p>Nordic Bridge è un portale open source dove le organizzazioni pubblicano sfide chiamate Quest. Studenti e ricercatori possono candidarsi per affrontarle.</p>
+      <p>Alla Nord University ho riprogettato il modo in cui le organizzazioni descrivono una Quest e chi si candida ne valuta la pertinenza rispetto al proprio lavoro. Il team sta testando il prototipo originale. Gli esempi interattivi in questa pagina illustrano le mie proposte in Figma con dati dimostrativi.</p>
       <dl class="facts">
-        <div><dt>My role</dt><dd>Interreg Project Partner, UX/UI and service design</dd></div>
-        <div><dt>Timeline</dt><dd>Sep 2026 – Mar 2027</dd></div>
-        <div><dt>Team</dt><dd>Nordic Bridge team, Nord University</dd></div>
-        <div><dt>Tools</dt><dd>Figma, FigJam</dd></div>
+        <div><dt>Il mio ruolo</dt><dd>IVY Project Partner · UX/UI e service design</dd></div>
+        <div><dt>Periodo</dt><dd>Set 2026 – Mar 2027</dd></div>
+        <div><dt>Team</dt><dd>Team Nordic Bridge, Nord University</dd></div>
+        <div><dt>Strumenti</dt><dd>Figma, FigJam</dd></div>
       </dl>
-      <div class="todo">Add: hero image or video of the portal.</div>
+      <figure class="evidence">
+        <a class="open-figure" href="../assets/nordic-bridge.jpg" aria-label="Ingrandisci la pagina iniziale originale di Nordic Bridge">
+          <img fetchpriority="high" decoding="async" srcset="../assets/nordic-bridge/responsive/nordic-bridge-480.jpg 480w, ../assets/nordic-bridge/responsive/nordic-bridge-960.jpg 960w, ../assets/nordic-bridge.jpg 1440w"
+               sizes="(max-width: 900px) calc(95vw - 84px), min(70vw, 960px)"
+               src="../assets/nordic-bridge.jpg" width="1440" height="772"
+               alt="Pagina iniziale di Nordic Bridge con un gruppo che discute di energia eolica e una presentazione del portale.">
+        </a>
+        <figcaption hidden>Nel prototipo originale del team, la pagina iniziale invitava le organizzazioni a condividere con le università le sfide del territorio.</figcaption>
+      </figure>
     </section>
 
     <section id="background">
-      <p class="label">Background</p>
-      <h2>Two worlds that rarely meet</h2>
-      <p>Universities hold research and motivated students. Local companies and organisations hold real problems. Nordic Bridge is the place where the two get connected, around a shared unit of work: the quest.</p>
+      <p class="label">Contesto</p>
+      <h2>Da una sfida locale a una tesi</h2>
+      <p>Nelle regioni della periferia settentrionale e dell’Artico, un’impresa, un ente pubblico o un’associazione locale può trovarsi di fronte a un problema che un’università potrebbe aiutare a studiare. Il progetto, finanziato da Interreg, offre a queste realtà uno strumento gratuito per trovare un partner accademico.</p>
+      <p>Mi sono unito al progetto attraverso Interreg Volunteer Youth (IVY). Il team aveva già un prototipo funzionante, quindi ho iniziato a osservare il percorso di chi pubblica una Quest e di chi si candida.</p>
     </section>
 
     <section id="problem">
-      <p class="label">Problem</p>
-      <h2>A connection only works if it is well made</h2>
-      <p>A quest has to match the calendar of a thesis, and it has to be complete and attractive enough for a student to apply. A published quest can sit untouched until its deadline, with nobody noticing what is missing.</p>
-      <blockquote class="q"><span>Design question</span>How do we help a company improve its quest while there is still time for a student to find it?</blockquote>
+      <p class="label">Problema</p>
+      <h2>Faccio in tempo a candidarmi?</h2>
+      <p>Per chi sta pianificando una tesi, l’interesse per l’argomento è solo il punto di partenza. Occorre capire se il proprio ambito di studi rientra tra quelli ammessi, quali documenti preparare e se la scadenza è compatibile con il calendario accademico.</p>
+      <p>Nel modulo originale, l’organizzazione inseriva la scadenza accanto al budget. La disciplina e il tipo di collaborazione comparivano più avanti. Volevo che chi pubblica una Quest valutasse insieme questi requisiti, proprio come farebbe chi si candida.</p>
+      <blockquote class="q"><span>Domanda di progetto</span>Quali informazioni deve fornire un’organizzazione perché uno studente possa decidere se candidarsi?</blockquote>
     </section>
 
     <section id="process">
-      <p class="label">Process</p>
-      <h2>Mapping the system, one link at a time</h2>
-      <ol class="steps">
-        <li class="step"><h3>01 · Mapping similar Interreg projects</h3><p>A review of comparable projects to see how others connect institutions and society.</p></li>
-        <li class="step"><h3>02 · Mobile view design</h3><p>The portal designed for small screens, starting from the quest and its key information.</p></li>
-        <li class="step"><h3>03 · Quest lifecycle</h3><p>A flowchart of the moments between publication and deadline, built around the happy path.</p></li>
-        <li class="step"><h3>04 · Service blueprint</h3><p>The student as main user, with organisations and the university on the frontstage, from choosing the candidate to deleting the data.</p></li>
-        <li class="step"><h3>05 · Usability test</h3><p>A test of the desktop portal, now under way.</p></li>
-      </ol>
-      <div class="todo">Add: images from each step, what you learned, who you worked with.</div>
+      <p class="label">Processo</p>
+      <h2>Analisi del prototipo originale</h2>
+      <p>Ho valutato il portale originale con le dieci euristiche di usabilità di Nielsen. Seleziona un numero per scoprire cosa cambierei nella pagina delle Quest e perché.</p>
+      <div class="nb-review media-wide">
+        <div class="nb-screen">
+          <figure class="evidence">
+            <a class="open-figure" href="../assets/nordic-bridge/quests-original.png" aria-label="Ingrandisci l’elenco originale delle Quest">
+              <img src="../assets/nordic-bridge/quests-original.png" width="720" height="448" alt="Elenco originale delle Quest con ricerca, filtri e selettore delle organizzazioni" loading="lazy" decoding="async"
+                srcset="../assets/nordic-bridge/responsive/quests-original-540.png 540w, ../assets/nordic-bridge/quests-original.png 720w" sizes="auto, (max-width: 900px) calc(95vw - 84px), min(40vw, 680px)">
+            </a>
+            <figcaption hidden>L’elenco delle Quest nel prototipo originale del team. Le proposte derivano dalla mia valutazione euristica.</figcaption>
+          </figure>
+          <button type="button" class="pin" aria-label="Filtri per Paese" aria-controls="note-1" style="--x:6%;--y:34%;--w:49%;--h:7%"><span>1</span></button>
+          <button type="button" class="pin" aria-label="Suggerimenti di ricerca" aria-controls="note-2" style="--x:6%;--y:26%;--w:76%;--h:7%"><span>2</span></button>
+          <button type="button" class="pin" aria-label="Verifica dei dati" aria-controls="note-3" style="--x:81%;--y:12%;--w:15%;--h:10%"><span>3</span></button>
+          <button type="button" class="pin" aria-label="Gerarchia della ricerca" aria-controls="note-4" style="--x:75%;--y:41%;--w:20%;--h:8%"><span>4</span></button>
+          <button type="button" class="pin" aria-label="Coerenza della navigazione" aria-controls="note-5" style="--x:46%;--y:0%;--w:9%;--h:7%"><span>5</span></button>
+        </div>
+        <div class="nb-notes">
+          <h4>Suggerimenti</h4>
+          <details id="note-1" name="suggestions" open><summary>01 · Filtri per Paese</summary><p>Sostituire la fila di pulsanti con un menu a tendina oppure eliminarla. Gli stessi Paesi sono già disponibili nei filtri avanzati.</p></details>
+          <details id="note-2" name="suggestions"><summary>02 · Suggerimenti di ricerca</summary><p>Quando la ricerca non restituisce risultati, suggerire la parola chiave più simile per consentire un nuovo tentativo.</p></details>
+          <details id="note-3" name="suggestions"><summary>03 · Verifica dei dati</summary><p>Nei moduli di candidatura e pubblicazione, segnalare gli errori di digitazione, accettare solo il tipo di dato previsto e dare riscontro immediato. Il pulsante evidenziato avvia la pubblicazione.</p></details>
+          <details id="note-4" name="suggestions"><summary>04 · Gerarchia della ricerca</summary><p>Passare dalle Quest alle organizzazioni cambia l’ambito della ricerca. Spostare il selettore sopra il campo di ricerca e raggruppare visivamente i due elementi.</p></details>
+          <details id="note-5" name="suggestions"><summary>05 · Coerenza della navigazione</summary><p>Mantenere selezionata la voce Quest quando si consulta un’organizzazione da questa sezione. Aggiungere la voce Organizzazioni al percorso di navigazione per facilitare il ritorno all’elenco.</p></details>
+        </div>
+      </div>
+
+      <h3>Kit per i test di usabilità</h3>
+      <p>Ho contribuito a preparare un kit stampabile per i partner alle prese con le prime sessioni di test. A ogni coordinatore è stato chiesto di invitare due o tre potenziali utenti o organizzazioni.</p>
+      <p>I facilitatori chiedevano ai partecipanti di pensare ad alta voce e di provare a svolgere ogni attività in autonomia. Per ciascun partecipante annotavano tempi, esitazioni e attività completate su una scheda separata.</p>
+      <div class="nb-docs media">
+        <div class="nb-choices" role="group" aria-label="Visualizza il foglio A4"><button type="button" aria-pressed="true">Istruzioni per i partner</button><button type="button" aria-pressed="false">Guida alla facilitazione</button></div>
+        <div class="nb-stack">
+          <figure class="evidence">
+            <a class="open-figure" href="../assets/nordic-bridge/testing-a4.png" aria-label="Ingrandisci le istruzioni per i coordinatori">
+              <img src="../assets/nordic-bridge/testing-a4.png" width="1400" height="1977" alt="Istruzioni per i coordinatori dei test" loading="lazy" decoding="async"
+                srcset="../assets/nordic-bridge/responsive/testing-a4-540.png 540w, ../assets/nordic-bridge/testing-a4.png 1400w" sizes="auto, (max-width: 900px) calc(95vw - 84px), min(40vw, 680px)">
+            </a>
+            <figcaption hidden>Istruzioni per i partner · Pagina 1 di 4. Il coordinatore recluta i partecipanti e pianifica le sessioni.</figcaption>
+          </figure>
+          <figure class="evidence">
+            <a class="open-figure" href="../assets/nordic-bridge/guide-a4.png" aria-label="Ingrandisci la scheda di osservazione">
+              <img src="../assets/nordic-bridge/guide-a4.png" width="1400" height="1977" alt="Scheda di osservazione vuota da stampare" loading="lazy" decoding="async"
+                srcset="../assets/nordic-bridge/responsive/guide-a4-540.png 540w, ../assets/nordic-bridge/guide-a4.png 1400w" sizes="auto, (max-width: 900px) calc(95vw - 84px), min(40vw, 680px)">
+            </a>
+            <figcaption hidden>Guida alla facilitazione · Pagina 5 di 6. Il facilitatore annota il tempo limite, i criteri di successo e le osservazioni.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p>Ho condotto cinque interviste sul prototipo originale. L’analisi dei risultati è ancora in corso.</p>
+
+      <h3>Fin dove dovrebbe arrivare il servizio?</h3>
+      <p>Ho mappato il ciclo di vita di una Quest, dalla creazione all’eliminazione. Considerate le risorse disponibili, il team ha scelto di concentrarsi su tre fasi. Un’organizzazione pubblica una Quest, uno studente o un ricercatore la trova e si candida, infine le due parti concordano di collaborare. Ho esplorato anche verifiche facoltative e campi per i costi che non rientravano nei requisiti concordati.</p>
+      <figure class="evidence media-wide diagram">
+        <a class="open-figure" href="../assets/nordic-bridge/quest-lifecycle.svg" aria-label="Ingrandisci il ciclo di vita della Quest">
+          <img src="../assets/nordic-bridge/quest-lifecycle.svg" width="4096" height="1356" loading="lazy" decoding="async" alt="Creazione e pubblicazione della Quest con snodi decisionali e possibili verifiche">
+        </a>
+        <figcaption hidden>Ciclo di vita di una Quest. Il flusso di pubblicazione include verifiche facoltative e campi per il budget che il team ha deciso di non inserire tra i requisiti.</figcaption>
+      </figure>
+      <details class="check-example">
+        <summary>Esplora la proposta di promemoria prima della scadenza</summary>
+        <p>Ho studiato quando invitare chi pubblica una Quest a completare le informazioni mancanti. Seleziona una fase per seguire l’esempio. La regola è ancora un’ipotesi progettuale.</p>
+        <div class="flow" role="group" aria-label="Ciclo di vita della Quest">
+          <button class="fn on" type="button" aria-pressed="true" data-desc="L’azienda pubblica una Quest. Le informazioni obbligatorie sono già presenti.">Pubblicazione</button>
+          <button class="fn" type="button" aria-pressed="false" data-desc="A metà del periodo tra pubblicazione e scadenza, il sistema verifica la presenza di allegati, informazioni sul finanziamento, budget, una discussione aperta e un link condiviso.">Verifica intermedia</button>
+          <button class="fn" type="button" aria-pressed="false" data-desc="Se manca qualcosa, l’autore riceve una notifica nell’app con un link alle linee guida e alle buone pratiche. Se è tutto in ordine, la piattaforma mostra solo suggerimenti, senza inviare notifiche.">Suggerimenti</button>
+          <button class="fn" type="button" aria-pressed="false" data-desc="Dopo una modifica, il sistema ripete la verifica a metà del tempo rimasto. Se l’autore ignora la notifica, riceve un promemoria.">Nuova verifica</button>
+          <button class="fn" type="button" aria-pressed="false" data-desc="La scadenza resta invariata finché l’autore non la modifica. Se manca meno di una settimana, il sistema non interviene.">Scadenza</button>
+        </div>
+        <p id="flowdesc" class="check-description" aria-live="polite"></p>
+      </details>
+      <p>Nel caso di una tesi, dopo l’accordo tra le parti, studente, organizzazione e università hanno ciascuno un ruolo. Ho usato un service blueprint per mostrare chi avrebbe seguito i progressi e quali operazioni la piattaforma avrebbe dovuto gestire alla fine della collaborazione. Monitoraggio, archiviazione ed eliminazione restano ipotesi da approfondire.</p>
+      <figure class="evidence media-wide diagram">
+        <a class="open-figure" href="../assets/nordic-bridge/service-blueprint.svg" aria-label="Ingrandisci il service blueprint">
+          <img src="../assets/nordic-bridge/service-blueprint.svg" width="2894" height="4096" loading="lazy" decoding="async" alt="Azioni di studente, organizzazione, università e piattaforma durante l’incontro tra le parti, il monitoraggio e la conclusione della collaborazione">
+        </a>
+        <figcaption hidden>Service blueprint. Il monitoraggio della collaborazione, l’archiviazione della Quest e l’eliminazione dei dati esulano dal perimetro concordato.</figcaption>
+      </figure>
     </section>
 
     <section id="product">
-      <p class="label">Final product</p>
-      <h2>A check that keeps the quest connected</h2>
-      <p>Between publication and deadline, the platform checks the recommended information and nudges the author only when needed. Select a step.</p>
-      <div class="flow" role="group" aria-label="Quest lifecycle">
-        <button class="fn on" type="button" aria-pressed="true" data-desc="The company publishes a quest. The mandatory information is already there.">Published</button>
-        <button class="fn" type="button" aria-pressed="false" data-desc="Halfway between publication and deadline, the system checks the recommended information: attachments, funding status, budget, an open discussion, a shared link.">Midpoint check</button>
-        <button class="fn" type="button" aria-pressed="false" data-desc="If something is missing, the author gets an in-app notification with a link to guidelines and best practices. If all is well, nothing is sent and the platform only shows suggestions.">Suggestions</button>
-        <button class="fn" type="button" aria-pressed="false" data-desc="After an edit, the check repeats halfway between the edit and the deadline. If the author ignores it, a reminder follows.">Re-check</button>
-        <button class="fn" type="button" aria-pressed="false" data-desc="The deadline stays fixed unless the author changes it. With less than a week left, the system does nothing.">Deadline</button>
+      <p class="label">Progettazione del prodotto</p>
+      <h2>Progettare la Quest da entrambe le prospettive</h2>
+      <p>Sono partito dalle domande di chi si candida per risalire alle informazioni che l’organizzazione avrebbe dovuto fornire.</p>
+
+      <h3 id="benchmark">Un servizio pubblico come riferimento</h3>
+      <p>Nel modello di sito comunale di Designers Italia, la pagina dedicata alla residenza mette in primo piano l’azione principale. Ho applicato lo stesso criterio alla panoramica della Quest, affiancando il pulsante di candidatura alla scadenza e ai requisiti di accesso.</p>
+      <div class="comparison-switch media-wide" role="group" aria-labelledby="benchmark" hidden>
+        <button type="button" aria-controls="benchmark-a" aria-pressed="true">Designers Italia</button>
+        <button type="button" aria-controls="benchmark-b" aria-pressed="false">Nordic Bridge</button>
       </div>
-      <p id="flowdesc" class="card" aria-live="polite"></p>
-      <div class="todo">Add: Figma flowchart and service blueprint images.</div>
+      <div class="creation-comparison media-wide" role="group" aria-labelledby="benchmark">
+        <div id="benchmark-a">
+          <h4>Designers Italia</h4>
+          <figure class="evidence">
+            <a class="open-figure" href="../assets/nordic-bridge/comuni-overview.png" aria-label="Ingrandisci la panoramica del servizio di residenza">
+              <img src="../assets/nordic-bridge/comuni-overview.png" width="1200" height="510" alt="Panoramica del servizio di residenza di Il tuo Comune" loading="lazy" decoding="async"
+                srcset="../assets/nordic-bridge/responsive/comuni-overview-540.png 540w, ../assets/nordic-bridge/comuni-overview.png 1200w" sizes="auto, (max-width: 900px) calc(95vw - 84px), min(40vw, 680px)">
+            </a>
+            <figcaption hidden>Designers Italia · Progetto Comuni, misura 1.4.1. Richiesta o cambio di residenza nel modello di sito comunale.</figcaption>
+          </figure>
+        </div>
+        <div id="benchmark-b">
+          <h4>Nordic Bridge</h4>
+          <figure class="evidence">
+            <a class="open-figure" href="../assets/nordic-bridge/quest-overview.png" aria-label="Ingrandisci la panoramica della Quest">
+              <img src="../assets/nordic-bridge/quest-overview.png" width="1200" height="740" alt="Panoramica della Quest su Nordic Bridge" loading="lazy" decoding="async"
+                srcset="../assets/nordic-bridge/responsive/quest-overview-540.png 540w, ../assets/nordic-bridge/quest-overview.png 1200w" sizes="auto, (max-width: 900px) calc(95vw - 84px), min(40vw, 680px)">
+            </a>
+            <figcaption hidden>La mia proposta in Figma. Date, costi e contenuti sono esemplificativi.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <h3 id="quest-page">Una schermata per decidere</h3>
+      <p>Su desktop, la panoramica della Quest riunisce in un’unica schermata le informazioni essenziali e il pulsante <strong>Candidati ora</strong>. Così uno studente può capire se la proposta fa al caso suo prima di leggerla per intero.</p>
+      <div class="comparison-switch media-wide" role="group" aria-labelledby="quest-page" hidden>
+        <button type="button" aria-controls="quest-overview" aria-pressed="true">Panoramica</button>
+        <button type="button" aria-controls="quest-details" aria-pressed="false">Dettagli</button>
+        <button type="button" aria-controls="quest-procedures" aria-pressed="false">Procedura</button>
+      </div>
+      <div class="creation-comparison quest-reader media-wide" role="group" aria-labelledby="quest-page">
+        <div class="nb-overview" id="quest-overview">
+          <div class="nb-choices nb-focus" role="group" aria-label="Evidenzia un elemento sul portatile"><button type="button" aria-pressed="true">Scadenza</button><button type="button" aria-pressed="false">Sede</button><button type="button" aria-pressed="false">Requisiti</button><button type="button" aria-pressed="false">Posti</button><button type="button" aria-pressed="false">Candidati ora</button></div>
+          <figure class="evidence">
+            <a class="open-figure" href="../assets/nordic-bridge/overview.png" aria-label="Ingrandisci la schermata del portatile con la Quest su Andøya Space">
+              <img src="../assets/nordic-bridge/overview.png" width="1650" height="1006" alt="Portatile con la Quest sulla crescita di Andøya Space e il pulsante di candidatura in un’unica schermata" loading="lazy" decoding="async"
+                srcset="../assets/nordic-bridge/responsive/overview-540.png 540w, ../assets/nordic-bridge/overview.png 1650w" sizes="auto, (max-width: 900px) calc(95vw - 84px), min(70vw, 960px)">
+            </a>
+            <figcaption hidden>Panoramica della mia proposta per desktop. Budget, date e numero di candidature sono dati di esempio.</figcaption>
+          </figure>
+          <p class="nb-explanation" aria-live="polite"></p>
+        </div>
+        <div id="quest-details">
+          <figure class="evidence">
+            <a class="open-figure" href="../assets/nordic-bridge/quest-details.png" aria-label="Ingrandisci i dettagli della Quest">
+              <img src="../assets/nordic-bridge/quest-details.png" width="1192" height="4893" alt="Dettagli della Quest con requisiti, risultati attesi, impegno richiesto e finanziamenti" loading="lazy" decoding="async"
+                srcset="../assets/nordic-bridge/responsive/quest-details-540.png 540w, ../assets/nordic-bridge/quest-details.png 1192w" sizes="auto, min(80vw, 560px)">
+            </a>
+            <figcaption hidden>Dettagli della Quest · L’organizzazione prepara una descrizione specifica per ogni collaborazione.</figcaption>
+          </figure>
+        </div>
+        <div id="quest-procedures">
+          <figure class="evidence">
+            <a class="open-figure" href="../assets/nordic-bridge/quest-procedures.png" aria-label="Ingrandisci la procedura di candidatura">
+              <img src="../assets/nordic-bridge/quest-procedures.png" width="1179" height="2017" alt="Come candidarsi, quali documenti fornire e come concludere la collaborazione" loading="lazy" decoding="async"
+                srcset="../assets/nordic-bridge/responsive/quest-procedures-540.png 540w, ../assets/nordic-bridge/quest-procedures.png 1179w" sizes="auto, min(80vw, 560px)">
+            </a>
+            <figcaption hidden>Procedura di candidatura · I passaggi sono gli stessi per tutte le Quest.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p>Il team ha concordato di esplicitare requisiti, documenti, passaggi e date. Ho separato la descrizione scritta da chi pubblica la Quest dalla procedura comune a tutte le Quest.</p>
+
+      <h3 id="quest-comparison">Creare una Quest</h3>
+      <p>Ho suddiviso il modulo unico in cinque passaggi. Prova a modificare i requisiti di esempio e controlla il riepilogo. Le modifiche restano in questa pagina.</p>
+
+      <div class="comparison-switch media-wide" role="group" aria-labelledby="quest-comparison" hidden>
+        <button type="button" aria-controls="quest-original" aria-pressed="true">Prototipo originale</button>
+        <button type="button" aria-controls="quest-proposed" aria-pressed="false">Proposta di redesign</button>
+      </div>
+      <div class="creation-comparison media-wide" role="group" aria-labelledby="quest-comparison">
+        <div id="quest-original">
+          <h4>Prototipo originale</h4>
+          <form class="nb-demo nb-form original-form" aria-label="Modulo originale della Quest" autocomplete="off"></form>
+        </div>
+        <div id="quest-proposed">
+          <h4>Proposta di redesign</h4>
+          <form class="nb-demo nb-form new-form" aria-label="Nuovo modulo della Quest" autocomplete="off"></form>
+        </div>
+      </div>
+
+      <h3>Pannello di gestione</h3>
+      <p>«Quali Quest cercano ancora un partner?» e «Dov’è la mia bozza?» richiedono filtri diversi. In questa versione provvisoria, la prima riga permette di scegliere la fase della collaborazione e la seconda di filtrare per stato.</p>
+      <div class="nb-demo nb-dashboard media-wide">
+        <div class="nb-filters">
+          <div class="nb-choices nb-stage" role="group" aria-label="Fase della collaborazione"></div>
+          <div class="nb-choices nb-status" role="group" aria-label="Stato della Quest"></div>
+          <span class="nb-archive-icons" aria-hidden="true"><i class="glyph check"></i><i class="glyph bin"></i></span>
+        </div>
+        <p>Quest di esempio · Seleziona di nuovo uno stato per rimuovere il filtro.</p>
+        <div class="nb-results" aria-live="polite"></div>
+      </div>
+
+      <h3>Il calendario della collaborazione</h3>
+      <p>Oltre alla ricerca di un partner, ho esplorato come le parti potrebbero aggiornare insieme il calendario. Usa la matita sopra la linea temporale per spostare la verifica dell’affiliazione o l’incontro iniziale. I promemoria sono simulati.</p>
+      <div class="nb-demo nb-timeline media-wide">
+        <strong>Fasi della collaborazione</strong>
+        <p>Imposta una data e seleziona la sveglia <i class="glyph alarm" aria-hidden="true"></i> per attivare un promemoria.</p>
+        <div class="nb-contact">
+          <label>Invia i promemoria a <input type="email" value="Lofotkraft@example.com" readonly required autocomplete="off"></label>
+          <button type="button" aria-label="Modifica l’indirizzo per i promemoria"><i class="glyph pencil"></i></button>
+        </div>
+        <h5>Legenda</h5>
+        <div class="nb-legend">
+          <span>Trascina o fai clic per impostare la data<span class="nb-date">Lun<b>‹ 9 ›</b>Nov</span></span>
+          <span>Completato<i class="dot done"><i class="glyph complete"></i></i></span>
+          <span>Azione richiesta<i class="dot pending"></i></span>
+          <span>Scadenza<i class="dot square"></i></span>
+        </div>
+        <div class="nb-period">2 semestri (autunno–primavera)
+          <button type="button" aria-label="Modifica le date"><i class="glyph pencil"></i></button>
+        </div>
+        <div class="nb-scroll" role="region" aria-label="Tappe della tesi" tabindex="0">
+          <div class="nb-milestones"></div>
+        </div>
+        <div class="nb-actions" hidden><button type="button">Annulla</button><button type="button">Conferma modifica</button></div>
+        <output aria-live="polite"></output>
+      </div>
+
+      <h3>Esplora il design system</h3>
+      <p>Ho definito una palette comune, gli stili tipografici e gli stati di interazione del portale. Prova i controlli per vedere come cambiano nella mia proposta di design system.</p>
+      <div class="nb-demo nb-system media-wide">
+        <div class="nb-choices" role="group" aria-label="Categoria del design system"></div>
+        <div class="nb-editor"></div>
+        <div class="nb-sample"></div>
+        <output aria-live="polite"></output>
+      </div>
     </section>
 
     <section id="impact">
-      <p class="label">Impact</p>
-      <h2>What changed</h2>
-      <div class="todo">Add: usability test findings and what the team decided because of them. Keep only real numbers.</div>
+      <p class="label">Risultati</p>
+      <h2>I confini del servizio</h2>
+      <p>Abbiamo stabilito dove termina il servizio e quali informazioni servono per avviare una collaborazione. Abbiamo anche deciso di escludere due elementi.</p>
+      <p><strong>Risultati della ricerca.</strong> L’organizzazione può descrivere il problema da risolvere. Per tutelare l’indipendenza accademica, abbiamo lasciato aperto l’esito della ricerca.</p>
+      <p><strong>Costi della collaborazione.</strong> Abbiamo rinunciato a una ripartizione standard dei costi perché il team non riusciva a rappresentare in modo affidabile le differenze tra le varie collaborazioni.</p>
+      <p>Il team deve ancora implementare e testare il redesign nel portale. Non sappiamo ancora se aiuterà chi si candida a trovare una Quest adatta o se porterà a più collaborazioni.</p>
     </section>
 
     <section id="reflections">
-      <p class="label">Reflections</p>
-      <h2>What I take from it</h2>
-      <div class="todo">Add: two or three honest reflections, for example on designing for a happy path first.</div>
-     
+      <p class="label">Riflessioni</p>
+      <h2>Una scadenza, due decisioni</h2>
+      <p>Per chi pubblica una Quest, la scadenza chiude le candidature. Per uno studente può determinare la fattibilità stessa di una tesi. Seguire questo singolo campo dal modulo alla pagina pubblica mi ha aiutato a capire quali informazioni dovessero restare insieme.</p>
+      <p>Dopo aver analizzato le interviste, testerei la stessa Quest da entrambe le prospettive. Un’organizzazione riesce a pubblicare i requisiti senza assistenza? Uno studente sa poi individuare i documenti necessari e la scadenza e spiegare se ha i requisiti per candidarsi?</p>
+
       <div class="next">
-        <a href="scu-recensioni.html">SCU Recensioni<span>Open feedback data from civil service volunteers</span></a>
-        <a href="comune-rivalta.html">M1.4.1 PNRR<span>Citizen service experience</span></a>
+        <a href="scu-recensioni.html">SCU Recensioni<span>Dati aperti sulle opinioni dei volontari del servizio civile</span></a>
+        <a href="comune-rivalta.html">M1.4.1 PNRR<span>L’esperienza dei cittadini nei servizi pubblici</span></a>
       </div>
     </section>
   </main>
-  <div class="endnav">
-    <a class="en-back" href="../index.html#works">Works <i>←</i></a>
-    <a class="en-next" href="aurora.html">Aurora Project <i>→</i></a>
-  </div>
+  <nav class="endnav" aria-label="Navigazione tra i progetti">
+    <a class="en-back" href="../index.html#works"><i aria-hidden="true">←</i> Progetti</a>
+    <a class="en-next" href="aurora.html" rel="next"><span>Aurora Project</span> <i aria-hidden="true">→</i></a>
+  </nav>
 </div>
+<dialog class="figure-viewer" aria-label="Visualizzatore di immagini" aria-describedby="figure-caption">
+  <button type="button" class="viewer-close" aria-label="Chiudi immagine" autofocus>×</button>
+  <div class="viewer-stage" tabindex="0" role="region" aria-label="Immagine"></div>
+  <div class="viewer-controls">
+    <span class="viewer-number"></span>
+    <p id="figure-caption"></p>
+    <div class="viewer-zoom">
+      <button type="button" class="zoom-out" aria-label="Riduci">−</button>
+      <button type="button" class="zoom-fit" aria-label="Adatta alla finestra">100%</button>
+      <button type="button" class="zoom-in" aria-label="Ingrandisci">+</button>
+    </div>
+  </div>
+</dialog>
 <script src="../js/case.js"></script>
+<script src="../js/nordic.js"></script>
+<script src="../js/quest-forms.js"></script>
 </body>
 </html>
